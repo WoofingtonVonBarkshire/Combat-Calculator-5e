@@ -11,7 +11,7 @@ public class Commands {
 
     }
     // Help command Strings
-    String rollCommandHelp = """ 
+    static String rollCommandHelp = """ 
                             /roll: Roll some dice!
          Command format:    /roll [amount]d[size] [+/-] [modifier] [adv/disadv]
          Command example:   /roll 2d20 + 3 adv
@@ -19,17 +19,17 @@ public class Commands {
          [size]:        The number of faces on the dice. Accepted: 4, 6, 8, 10, 12, 20, 100.
          [+/-]:         '+' to add the modifier, '-' to subtract the modifier.
          [modifier]:    The number to add or subtract from the result, added after all dice are rolled.
-         [adv/disadv]:  Advantage (adv) or Disadvantage(disadv). 
+         [adv/disadv]:  Advantage (adv) or Disadvantage(disadv).
                 Advantage: Rolls 2 dice instead of 1, keeping only the highest roll and tossing the other out.
                 Disadvantage: Same as Advantage, but it keeps only the lowest roll.
-                - For example, for 1d20 at Advantage, if the results are [5] and [13], 
+                - For example, for 1d20 at Advantage, if the results are [5] and [13],
                   13 is kept as the roll result.
-         You can opt not to fill in any of these format fields except /roll and [size].
-                """;
+         You can opt not to fill in any of these format fields except /roll and d[size].
+         """;
 
-    String exitCommandHelp = "/exit: This command simply closes the program.";
+    static String exitCommandHelp = "/exit: This command simply closes the program.";
 
-    String helpCommandHelp = """ 
+    static String helpCommandHelp = """ 
                         /help:
         When run alone, brings up a list of commands.
         When run with another command proceeding it (without its own slash), /help gives you information
@@ -48,9 +48,15 @@ public class Commands {
             String command = commandsListener.nextLine();
 
             if (command.matches("/[hH]elp.*")) {
-               if (command.matches("/[Hh]elp /[Rr]oll"));
-                System.out.println(rollCommandHelp);
-                helpCommand();
+               if (command.matches("/[Hh]elp [Rr]oll")) {
+                   System.out.println(rollCommandHelp);
+               } else if (command.matches("/[Hh]elp [Ee]xit")) {
+                   System.out.println(exitCommandHelp);
+               } else if (command.matches("/[Hh]elp [Hh]elp")) {
+                   System.out.println(helpCommandHelp);
+               } else {
+                   helpCommand();
+               }
             }
             if (command.matches("/[eE]xit")){
                 System.exit(0);
@@ -79,7 +85,7 @@ public class Commands {
     public void rollCommand(){
         Scanner rollCommandEnterCommand = new Scanner(System.in);
         Roll rollCommandEnterRoll = new Roll();
-        int result = 0;
+        int result;
 
         System.out.println("Please enter your roll.");
         System.out.println("Example roll: \"/roll 2d20 + 3 adv \"");
