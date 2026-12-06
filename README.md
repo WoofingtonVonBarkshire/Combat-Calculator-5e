@@ -1,5 +1,5 @@
 Greetings, all, and welcome to Combat Caluclator 5e!
-            --<<Version: Pre-Alpha 0.0.1>>--
+            --{{Version: Pre-Alpha 0.0.1}}--
                       [Java v27]
             
 << PROJECT IS IN PRE-ALPHA: It has no functionality beyond a simple /roll command>>
@@ -15,3 +15,16 @@ as well as attack, abilities, and even spells.
   To any more experienced coders: constructive criticism and helpful tips are appreciated! Just remember I'm brand new and this is a learning process for me -- most things will not be well-written,
 I learned primarily by doing things myself and Codecademy's 'Learn Java' course, plus my own Googling, experimenting around, and reading docs. I'm doing my best, and getting better every day.
 
+
+--{{ Current Functions }}--
+ - Commands:
+   - /roll
+     (Ex. /roll 2d20 + 3 adv)
+     Calculates a roll using random number generators and user input.
+   - /help
+      (Ex. /help roll)
+      Prints a helpful description of the command following /help. Without a command, it merely prints a list of commands.
+   - /exit
+     (Ex. /exit)
+     Exits the program, shutting it down completely.      
+          
