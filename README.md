@@ -1,10 +1,12 @@
-# Greetings, all, and welcome to Combat Caluclator 5e
+# Greetings, all, and welcome to Combat Calculator 5e
 Version: Pre-Alpha 0.0.1 [Java v27]            
 
 **((PROJECT IS IN PRE-ALPHA: It has no functionality beyond a simple /roll command))**
 
    This is my first real project as a brand new coder. The purpose of this project is to provide Dungeons & Dragons 5e/5.5e dungeon masters with a tool to assist in balancing combat encounters.
 The goal of developing Combat Calculator 5e (CC5e) is to create a program that can compare health, damage outputs, and roll formulas of two different sides of a given 5e combat encounter.
+Combat Calculator 5e does *not* guarantee results of a combat, nor factor in player decisions, unforeseen circumstances, on-the-fly improv changes, or in-the-moment DM decisions.
+CC5e *does* (or will) compare numbers and statistics, check resistances, and store PCs and NPCs for ease of use.
 
    The program will offer tips based on the damage and health comparison, Action economy, damage resistances/immunities/vulnerabilities, and saving throws modifiers against a given creature's
 specific abilities. It will be considered ready for Beta testing when this functionality is completed, including the ability to enter in player character or NPC statistics via the command line,
