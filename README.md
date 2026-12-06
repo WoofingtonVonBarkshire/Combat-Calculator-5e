@@ -1,9 +1,7 @@
-Greetings, all, and welcome to Combat Caluclator 5e!
+# Greetings, all, and welcome to Combat Caluclator
+Version: Pre-Alpha 0.0.1 [Java v27]            
 
-            --{{Version: Pre-Alpha 0.0.1}}--
-                      [Java v27]
-            
-(( PROJECT IS IN PRE-ALPHA: It has no functionality beyond a simple /roll command))
+**((PROJECT IS IN PRE-ALPHA: It has no functionality beyond a simple /roll command))**
 
    This is my first real project as a brand new coder. The purpose of this project is to provide Dungeons & Dragons 5e/5.5e dungeon masters with a tool to assist in balancing combat encounters.
 The goal of developing Combat Calculator 5e (CC5e) is to create a program that can compare health, damage outputs, and roll formulas of two different sides of a given 5e combat encounter.
@@ -17,7 +15,7 @@ as well as attack, abilities, and even spells.
 I learned primarily by doing things myself and Codecademy's 'Learn Java' course, plus my own Googling, experimenting around, and reading docs. I'm doing my best, and getting better every day.
 
 
---{{ Current Functions }}--
+## --{{ Current Functions }}--
  - Commands:
    - /roll
      (Ex. /roll 2d20 + 3 adv)
