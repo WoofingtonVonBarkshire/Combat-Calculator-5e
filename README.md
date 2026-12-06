@@ -1,4 +1,4 @@
-# Greetings, all, and welcome to Combat Caluclator
+# Greetings, all, and welcome to Combat Caluclator 5e
 Version: Pre-Alpha 0.0.1 [Java v27]            
 
 **((PROJECT IS IN PRE-ALPHA: It has no functionality beyond a simple /roll command))**
