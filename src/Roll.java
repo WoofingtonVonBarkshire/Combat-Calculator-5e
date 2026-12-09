@@ -7,6 +7,7 @@ import java.util.Random;
 
 public class Roll {
 
+    static boolean reportRolls = true;
     // How many dice to roll in one command.
     int rollAmount;
     int rollModifier;
@@ -108,11 +109,30 @@ public class Roll {
         rollModifier = modifier;
         hasAdvantage = advantage;
         hasDisadvantage = disadvantage;
+        int result = 0;
+        int max = 100, min = 1;
+        ArrayList<Integer> d100Rolls = new ArrayList<>();
 
         Random dieRoll = new Random();
-        int max = 100, min = 1;
-        int result = (dieRoll.nextInt(max - min + 1) + min);
 
+        if (advantage) {
+            for (int a = 1; a <= amount; a++) {
+                result += atAdvantage(100);
+            }
+            result += modifier;
+        } else if (disadvantage) {
+            for (int d = 1; d <= amount; d++) {
+                result += atDisadvantage(100);
+
+            }
+            result += modifier;
+        } else {
+            for (int r = 1; r <= amount; r++) {
+                result += (dieRoll.nextInt(max - min + 1) + min);
+
+            }
+            result += modifier;
+        }
         return result;
     }
 
@@ -140,20 +160,17 @@ public class Roll {
         if (advantage) {
             for (int a = 1; a <= amount; a++) {
                 result += atAdvantage(20);
-                rollDebug.debugStatement("d20 @ advantage result", result);
             }
             result += modifier;
         } else if (disadvantage) {
             for (int d = 1; d <= amount; d++) {
                 result += atDisadvantage(20);
-                rollDebug.debugStatement("d20 @ disadvantage result", result);
 
             }
             result += modifier;
         } else {
             for (int r = 1; r <= amount; r++) {
                 result += (dieRoll.nextInt(max - min + 1) + min);
-                rollDebug.debugStatement("d20 no adv/disadv result", result);
 
             }
             result += modifier;
@@ -167,10 +184,31 @@ public class Roll {
         rollModifier = modifier;
         hasAdvantage = advantage;
         hasDisadvantage = disadvantage;
+        int result = 0;
+        int max = 12, min = 1;
 
         Random dieRoll = new Random();
-        int max = 12, min = 1;
-        int result = (dieRoll.nextInt(max - min + 1) + min) + modifier;
+
+       // Advantage/Disadvantage checker.
+
+        if (advantage) {
+            for (int a = 1; a <= amount; a++) {
+                result += atAdvantage(100);
+            }
+            result += modifier;
+        } else if (disadvantage) {
+            for (int d = 1; d <= amount; d++) {
+                result += atDisadvantage(100);
+
+            }
+            result += modifier;
+        } else {
+            for (int r = 1; r <= amount; r++) {
+                result += (dieRoll.nextInt(max - min + 1) + min);
+
+            }
+            result += modifier;
+        }
         return result;
     }
 
@@ -180,10 +218,29 @@ public class Roll {
         hasAdvantage = advantage;
         hasDisadvantage = disadvantage;
 
+        int result = 0;
+        int max = 10, min = 1;
+
         Random dieRoll = new Random();
 
-        int max = 10, min = 1;
-        int result = (dieRoll.nextInt(max - min + 1) + min) + modifier;
+        if (advantage) {
+            for (int a = 1; a <= amount; a++) {
+                result += atAdvantage(20);
+            }
+            result += modifier;
+        } else if (disadvantage) {
+            for (int d = 1; d <= amount; d++) {
+                result += atDisadvantage(20);
+
+            }
+            result += modifier;
+        } else {
+            for (int r = 1; r <= amount; r++) {
+                result += (dieRoll.nextInt(max - min + 1) + min);
+
+            }
+            result += modifier;
+        }
         return result;
 
     }
@@ -193,11 +250,29 @@ public class Roll {
         rollModifier = modifier;
         hasAdvantage = advantage;
         hasDisadvantage = disadvantage;
+        int result = 0;
+        int max = 8, min = 1;
 
         Random dieRoll = new Random();
 
-        int max = 8, min = 1;
-        int result = (dieRoll.nextInt(max - min + 1) + min) + modifier;
+        if (advantage) {
+            for (int a = 1; a <= amount; a++) {
+                result += atAdvantage(20);
+            }
+            result += modifier;
+        } else if (disadvantage) {
+            for (int d = 1; d <= amount; d++) {
+                result += atDisadvantage(20);
+
+            }
+            result += modifier;
+        } else {
+            for (int r = 1; r <= amount; r++) {
+                result += (dieRoll.nextInt(max - min + 1) + min);
+
+            }
+            result += modifier;
+        }
         return result;
 
     }
@@ -208,15 +283,29 @@ public class Roll {
         hasAdvantage = advantage;
         hasDisadvantage = disadvantage;
 
-        int result = 0;
         Random dieRoll = new Random();
 
-        for (int r = 0; r < amount; r++) {
-            int max = 6, min = 1;
-            int dice = (dieRoll.nextInt(max - min + 1) + min);
-            result += dice;
+        int result = 0;
+        int max = 6, min = 1;
+
+        if (advantage) {
+            for (int a = 1; a <= amount; a++) {
+                result += atAdvantage(20);
+            }
+            result += modifier;
+        } else if (disadvantage) {
+            for (int d = 1; d <= amount; d++) {
+                result += atDisadvantage(20);
+
+            }
+            result += modifier;
+        } else {
+            for (int r = 1; r <= amount; r++) {
+                result += (dieRoll.nextInt(max - min + 1) + min);
+
+            }
+            result += modifier;
         }
-        result += modifier;
         return result;
     }
 
@@ -226,11 +315,29 @@ public class Roll {
         hasAdvantage = advantage;
         hasDisadvantage = disadvantage;
 
+        int result = 0;
+        int max = 4, min = 1;
+
         Random dieRoll = new Random();
 
-        int max = 4, min = 1;
-        int result = (dieRoll.nextInt(max - min + 1) + min) + modifier;
+        if (advantage) {
+            for (int a = 1; a <= amount; a++) {
+                result += atAdvantage(20);
+            }
+            result += modifier;
+        } else if (disadvantage) {
+            for (int d = 1; d <= amount; d++) {
+                result += atDisadvantage(20);
 
+            }
+            result += modifier;
+        } else {
+            for (int r = 1; r <= amount; r++) {
+                result += (dieRoll.nextInt(max - min + 1) + min);
+
+            }
+            result += modifier;
+        }
         return result;
     }
 
@@ -319,6 +426,7 @@ public class Roll {
     // Includes debug mode; checks Main for boolean debug; if true, prints out debug statements walking through
     // the entire roll process for each input.
 
+    //TODO Print each individual die roll like this:[20], [10], [6]
     public int rollCommand(String rollCommand) {
         Utilities roll = new Utilities();
         String rollString = rollCommand;
@@ -453,7 +561,9 @@ public class Roll {
             // Check for and remove leading space
             if (funcPos.indexOf(" ") == 0) {
                 funcPos = funcPos.substring(1);
-                if (CC5e.debug) {System.out.println("funcPos after removing leading space: " + funcPos);}
+                if (CC5e.debug) {
+                    System.out.println("funcPos after removing leading space: " + funcPos);
+                }
             }
 
 
@@ -461,11 +571,15 @@ public class Roll {
             if (funcPos.matches("\\d(?!\\d).*")) {
                 modPos = opPos;
                 modString = funcPos.substring(0, 1);
-                if (CC5e.debug) {System.out.println("Modifier length: 1");}
+                if (CC5e.debug) {
+                    System.out.println("Modifier length: 1");
+                }
             } else if (funcPos.matches("\\d\\d(?!\\d).*")) {
                 modPos = opPos;
                 modString = funcPos.substring(0, 2);
-                if (CC5e.debug) {System.out.println("Modifier length: 2");}
+                if (CC5e.debug) {
+                    System.out.println("Modifier length: 2");
+                }
             } else if (funcPos.matches("\\d\\d\\d(?!\\d).*")) {
                 modPos = opPos;
                 modString = funcPos.substring(0, 3);
@@ -477,51 +591,89 @@ public class Roll {
                 modifier = 0;
             }
 
-            if (CC5e.debug) {System.out.println("modString: " + modString);}
-                modifier = Integer.parseInt(modString);
-
-                // Gets whether modifier is positive or negative.
-
-                int isPlus = rollString.indexOf("+");
-                int isMinus = rollString.indexOf("-");
-                if (isPlus > -1) {
-                    if (isMinus == -1) {
-                        isNegative = false;
-                        // Debug print statement: Prints if this code block finds the modifier to be positive (+).
-                        if (CC5e.debug) System.out.println("Add modifier.");
-                    }
-                } else if (isMinus > -1) {
-                    if (isPlus == -1) {
-                        isNegative = true;
-                        // Debug print statement: Prints if this code block finds the modifier to be negative (-).
-                        if (CC5e.debug){ System.out.println("Subtract modifier.");}
-                    }
-                } else if (isPlus == -1 && isMinus == -1) {
-                    System.out.println("No modifier present. Default: Add");
-                    isNegative = false;
-                } else {
-                    System.out.println("Error: Unknown modifier operator. Default: Add");
-                    isNegative = false;
-                }
-
-                // Since modifier is added in roll method, flips modifier value to negative.
-                if (isNegative) {
-                    modifier = modifier * -1;
-                }
-                // Debug print statement: Prints the finished modifier value.
-                if (CC5e.debug) System.out.println("modValue: " + modifier);
+            if (CC5e.debug) {
+                System.out.println("modString: " + modString);
             }
-            // If no modifier is found, and it's in debug mode, prints this statement.
-            if (modifier == 0)
-                if  (CC5e.debug) {
-                    System.out.println("No modifier found. Default: 0.");
+            modifier = Integer.parseInt(modString);
+
+            // Gets whether modifier is positive or negative.
+
+            int isPlus = rollString.indexOf("+");
+            int isMinus = rollString.indexOf("-");
+            if (isPlus > -1) {
+                if (isMinus == -1) {
+                    isNegative = false;
+                    // Debug print statement: Prints if this code block finds the modifier to be positive (+).
+                    if (CC5e.debug) System.out.println("Add modifier.");
                 }
+            } else if (isMinus > -1) {
+                if (isPlus == -1) {
+                    isNegative = true;
+                    // Debug print statement: Prints if this code block finds the modifier to be negative (-).
+                    if (CC5e.debug) {
+                        System.out.println("Subtract modifier.");
+                    }
+                }
+            } else if (isPlus == -1 && isMinus == -1) {
+                System.out.println("No modifier present. Default: Add");
+                isNegative = false;
+            } else {
+                System.out.println("Error: Unknown modifier operator. Default: Add");
+                isNegative = false;
+            }
+
+            // Since modifier is added in roll method, flips modifier value to negative.
+            if (isNegative) {
+                modifier = modifier * -1;
+            }
+            // Debug print statement: Prints the finished modifier value.
+            if (CC5e.debug) System.out.println("modValue: " + modifier);
+        }
+        // If no modifier is found, and it's in debug mode, prints this statement.
+        if (modifier == 0)
+            if (CC5e.debug) {
+                System.out.println("No modifier found. Default: 0.");
+            }
 
 
-            // Get adv/disadv
-            boolean advantage = false;
-            boolean disadvantage = false;
+        // Get adv/disadv
+        boolean advantage = false;
+        boolean disadvantage = false;
 
+        // Find if either is present
+
+        int eitherInd = rollString.indexOf("adv");
+
+        // Check for if indexOf("adv") found either. If so, rest of block runs.
+        if (eitherInd != -1) {
+            if (CC5e.debug ) System.out.println("Found either advantage or disadvantage! Checking...");
+            String advDisadv = rollString.substring(eitherInd - 4);
+
+            if (eitherInd != -1) {
+                // Check for adv only
+                if (advDisadv.matches(".*[^sSiI].[^sS].[aA][dD][vV]")) {
+                    advantage = true;
+                    if (CC5e.debug) System.out.println("Advantage found.");
+                }
+                // Check for disadvantage
+                if (advDisadv.matches(".*[dD][iI][sS][aA][dD][vV]")) {
+                    disadvantage = true;
+                    if (CC5e.debug) System.out.println("Disadvantage found.");
+
+                }
+                // NAND: If both advantage and disadvantage found, flips both to false.
+                if (advantage && disadvantage) {
+                    advantage = false;
+                    disadvantage = false;
+                    if (CC5e.debug) System.out.println("Advantage and Disadvantage cancel out.");
+                } else {
+                    if (CC5e.debug)
+                        System.out.println("Advantage: " + advantage + ", Disadvantage: " + disadvantage + ".");
+                }
+            }
+        }
+
+            /*
             if ((rollString.length()) > 12) {
                 int advIndex = rollString.indexOf("adv");
                 int disadvIndex = rollString.indexOf("disadv");
@@ -538,6 +690,8 @@ public class Roll {
                     if (CC5e.debug) System.out.println("No advantage or disadvantage.");
                 }
             }
+
+             */
 
             // Finished roll statement, plugs into getRollSize to complete the roll.
             rollCommandCompleted = true;

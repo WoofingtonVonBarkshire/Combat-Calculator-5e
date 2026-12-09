@@ -3,7 +3,7 @@
 public class CC5e {
 
 static String version = "Pre-alpha 0.0.1";
-static boolean debug = false;
+static boolean debug = true;
 
     public static void main(String[] args) {
         Run runcalc = new Run();
@@ -12,4 +12,3 @@ static boolean debug = false;
 
     }
 }
-

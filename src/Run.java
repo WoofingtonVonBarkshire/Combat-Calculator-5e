@@ -9,19 +9,16 @@ public class Run {
 
     public void runProgram() {
         Welcome();
+        test();
         Roll dieRoll = new  Roll();
         Commands commands = new Commands();
-       // commands.commandListener();
-        commands.commandListener();
 
-        /*
-        for (int r = 0; r <= 10; r++) {
-            System.out.println("Test d20 roll #" + r + ": " + dieRoll.d20Roll(5, 1, false, false));
-        }
-        for (int r = 0; r <= 10; r++) {
-            System.out.println("Test d100 roll #" + r + ": " + dieRoll.d100Roll(0, 1, false, false));
-        }
-        */
+
+
+
+
+        // Activate command listener
+        commands.commandListener();
 
 
     }
@@ -60,25 +57,21 @@ public class Run {
                 """);
 
     }
-/*
+
     public void test() {
-        testRollCommand("Roll 1", "/roll 2d20 + 3 adv");
-        testRollCommand("Roll 2", "/roll 3d100 - 2 adv");
-        testRollCommand("Roll 3","/roll 1d20");
-        testRollCommand("Roll 4","/roll 1d4 adv");
-        testRollCommand("Roll 5", "/roll d20");
-        testRollCommand("Roll 6", "/roll d20 adv");
-        testRollCommand("Roll 7", "/roll 10d20 - 2 adv");
-        testRollCommand("Bad Roll 1", "/roll lol");
-        testRollCommand("Bad Roll 2", "/roll 2dlol");
-        testRollCommand("Bad Roll 3", "/rolt");
-        testRollCommand("Bad Roll 4", "/roll2d20");
+     Attack club = new Attack("Club", "1d4", "bludgeoning", "STR", false,
+             5, 5);
+     System.out.println(club);
+     Attack lightCrossbow = new Attack("Light Crossbow", "1d8", "piercing", "DEX",
+             false, 80, 120);
+     System.out.println(lightCrossbow);
 
 
 
-    }
 
- */
+   }
+
+
 /*
      public void testRollCommand(String name, String rollCommand) {
          Utilities test = new Utilities();
