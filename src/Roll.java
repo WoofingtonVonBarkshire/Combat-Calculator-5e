@@ -105,6 +105,11 @@ public class Roll {
         return result;
     }
 
+    public int rollDeathSave(PC dyingPC){
+        int result = d20Roll(1, 0, false, false );
+        return result;
+    }
+
     public int d100Roll(int amount, int modifier, boolean advantage, boolean disadvantage) {
         rollModifier = modifier;
         hasAdvantage = advantage;
