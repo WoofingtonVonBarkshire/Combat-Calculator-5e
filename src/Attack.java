@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Arrays;
+
 public class Attack {
 
     String attackName;
@@ -10,13 +13,15 @@ public class Attack {
     String abilityScore2;
     // If the attack causes a saving throw, fill this in.
     boolean hasSavingThrow;
-
     // For now, appliesCondition is a String. Conditions class coming later.
+
     String appliesCondition;
 
     // Range in feet. attackRange1 = normal range, attackRange2 = extreme range. If melee attack, feed reach into both.
     int attackRange1;
     int attackRange2;
+
+    ArrayList<Attack> AttackList = new  ArrayList<>();
 
 
     // Basic attack structure: One damage type, one ability. Ex. 1d8 + STR slashing damage.
@@ -32,6 +37,8 @@ public class Attack {
         hasSavingThrow = hasSave;
         attackRange1 = range1;
         attackRange2 = range2;
+
+        AttackList.add(this);
     }
 
     // Attack with two damage rolls and types, one ability, no saves. Ex. 1d8 + STR slashing damage plus 1d6 fire damage.
@@ -45,6 +52,8 @@ public class Attack {
         abilityScore1 = ability;
         abilityScore2 = "N/A";
         hasSavingThrow = hasSave;
+
+        AttackList.add(this);
     }
 
     // Attack with one damage roll, and two possible abilities. Ex. 1d6 + STR/DEX piercing damage.
@@ -57,6 +66,8 @@ public class Attack {
         abilityScore1 = ability1;
         abilityScore2 = ability2;
         hasSavingThrow = hasSave;
+
+        AttackList.add(this);
 
     }
 
@@ -71,6 +82,8 @@ public class Attack {
         abilityScore1 = ability1;
         abilityScore2 = ability2;
         hasSavingThrow = hasSave;
+
+        AttackList.add(this);
     }
 
 

@@ -38,6 +38,18 @@ public class Utilities {
     public void debugStatement(String varName, boolean variable){
         if (CC5e.debug) System.out.println("Debug " + varName + ": " + variable);
     }
+
+    public int readAttributes(int[] attributes){
+
+        return 0;
     }
+
+    public int getSkills(boolean[] skillProficiencies, boolean[] skillExpertises){
+
+        return 0;
+    }
+
+    }
+
 
 

@@ -71,7 +71,7 @@ public class Roll {
 
     // Attack Roll method.
     // **<<WIP>>**
-    public int attackRoll(PlayerCharacter target, Attack attack, int modifier, boolean advantage, boolean disadvantage) {
+    public int attackRoll(NPC attacker, PC target, Attack attack, boolean advantage, boolean disadvantage) {
 
 
         int result = 0;
@@ -79,14 +79,14 @@ public class Roll {
         return result;
     }
 
-    public int attackRoll(NPC target, Attack attack, int modifier, boolean advantage, boolean disadvantage) {
+    public int attackRoll(PC attacker, NPC target, Attack attack, boolean advantage, boolean disadvantage) {
 
         int result = 0;
         return result;
     }
 
     // **<<WIP>>**
-    public int damageRoll(PlayerCharacter target, int amount, int size, int modifier, boolean advantage, boolean disadvantage) {
+    public int damageRoll(NPC attacker, PC target, int amount, int size, int modifier, boolean advantage, boolean disadvantage) {
         rollAmount = amount;
         rollSize = size;
         rollModifier = modifier;
@@ -99,7 +99,7 @@ public class Roll {
     }
 
     // **<<WIP>>**
-    public int damageRoll(NPC target, int amount, int size, int modifier, boolean advantage, boolean disadvantage) {
+    public int damageRoll(PC attacker, NPC target, int amount, int size, int modifier, boolean advantage, boolean disadvantage) {
 
         int result = 0;
         return result;
@@ -672,27 +672,6 @@ public class Roll {
                 }
             }
         }
-
-            /*
-            if ((rollString.length()) > 12) {
-                int advIndex = rollString.indexOf("adv");
-                int disadvIndex = rollString.indexOf("disadv");
-                if (disadvIndex != -1) {
-                    disadvantage = true;
-                    // Debug print statement: If 'adv' is found in the roll formula, prints "At advantage."
-                    if (CC5e.debug) System.out.println("At disadvantage.");
-                } else if (advIndex != -1) {
-                    advantage = true;
-                    // Debug print statement: If 'disadv' is found in the roll formula, prints "At disadvantage."
-                    if (CC5e.debug) System.out.println("At advantage.");
-                } else {
-                    // Debug print statement: If no 'adv' or 'disadv' are found in the roll formula, prints as such.
-                    if (CC5e.debug) System.out.println("No advantage or disadvantage.");
-                }
-            }
-
-             */
-
             // Finished roll statement, plugs into getRollSize to complete the roll.
             rollCommandCompleted = true;
             return getRollSize(amount, size, modifier, advantage, disadvantage);

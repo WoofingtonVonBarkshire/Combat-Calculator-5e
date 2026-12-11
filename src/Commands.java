@@ -74,6 +74,7 @@ public class Commands {
                         rollCommand();
                 }
             }
+            // TODO Add a /find command for finding PCs, NPCs, Attacks, and Conditions. PCs: ArrayList PCList
 
         }
     }
