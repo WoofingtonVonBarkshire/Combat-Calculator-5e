@@ -14,6 +14,7 @@ int PCHP;
 int PCmaxHP;
 int PCAC;
 int PCInitiative;
+Attack PCfavoredAttack;
 
 ArrayList<Attack> PCAttacks;
 
@@ -28,6 +29,8 @@ boolean isAlive;
 boolean isDying;
 int deathSaveFailures;
 int deathSaveSuccesses;
+
+ArrayList<String> conditions = new ArrayList<>();
 
 ArrayList<PC> PCList = new ArrayList<>();
 
@@ -69,6 +72,7 @@ ArrayList<PC> PCList = new ArrayList<>();
 
         //Attacks
         PCAttacks = new ArrayList<Attack>();
+        PCfavoredAttack = null;
 
         // Add PC to PC list:
         PCList.add(this);

@@ -599,8 +599,13 @@ public class Roll {
             if (CC5e.debug) {
                 System.out.println("modString: " + modString);
             }
-            modifier = Integer.parseInt(modString);
-
+            if (!modString.isEmpty()) {
+                modifier = Integer.parseInt(modString);
+            } else {
+                if (CC5e.debug) {
+                    System.out.println("No modifier found.");
+                }
+            }
             // Gets whether modifier is positive or negative.
 
             int isPlus = rollString.indexOf("+");

@@ -26,6 +26,8 @@ boolean[] skillExpertises;
 
 boolean isAlive;
 
+ArrayList<String> conditions = new ArrayList<>();
+
 ArrayList<NPC> NPCList = new ArrayList<>();
 
 // Optional:
