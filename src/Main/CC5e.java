@@ -1,4 +1,5 @@
 // CC5e is the entry point for the entire program.
+package Main;
 
 public class CC5e {
 
