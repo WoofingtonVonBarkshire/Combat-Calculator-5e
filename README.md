@@ -1,5 +1,5 @@
 # Greetings, all, and welcome to Combat Calculator 5e
-Version: Pre-Alpha 0.0.1 [Java v27]            
+Version: Pre-Alpha 0.0.2 [Java v27]            
 
 **((PROJECT IS IN PRE-ALPHA: It has no functionality beyond a simple /roll command))**
 
@@ -22,6 +22,9 @@ I learned primarily by doing things myself and Codecademy's 'Learn Java' course,
    - /roll
      (Ex. /roll 2d20 + 3 adv)
      Calculates a roll using random number generators and user input.
+   - /creatures
+       (Ex. /creatures)
+      Accesses creatures menu. Currently, this only allows for adding and viewing a list of PCs.
    - /help
       (Ex. /help roll)
       Prints a helpful description of the command following /help. Without a command, it merely prints a list of commands.
