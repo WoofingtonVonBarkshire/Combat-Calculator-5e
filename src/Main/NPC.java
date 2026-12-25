@@ -1,76 +1,46 @@
 package Main;
+import java.io.Serial;
+import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.HashMap;
 
-public class NPC {
+public class NPC extends Creature implements Serializable {
+    @Serial
+    private static final long serialVersionUID = 14163L;
 
-String NPCName;
+String source;
 
-String NPCsource;
+int challengeRating;
 
-int NPCchallengeRating;
-
-
-int NPCHP;
-int NPCmaxHP;
-int NPCAC;
-int NPCInitiative;
-
-ArrayList<Attack> NPCAttacks;
-
-int[] attributes;
-int[] saveProficiencies;
-
-boolean[] skillProficiencies;
-boolean[] skillExpertises;
-
-boolean isAlive;
-
-ArrayList<String> conditions = new ArrayList<>();
-
-ArrayList<NPC> NPCList = new ArrayList<>();
-
-// Optional:
-String NPCClass;
-int NPCLevel;
-String NPCCatchPhrase;
-
-boolean isDying;
-int deathSaveFailures;
-int deathSaveSuccesses;
+HashMap<String, NPC> NPCList = new  HashMap<String, NPC>();
 
 
+// }<>----{CONSTRUCTOR}----<>{
 // Standard NPC: No class levels, death saves, or catchphrases.
-public NPC(String name, String source, int CR, int HP, int maxHP, int AC, int initiative){
-    NPCName = name;
-    NPCsource = source;
-    NPCchallengeRating = CR;
-    NPCHP = HP;
-    NPCmaxHP = maxHP;
-    NPCAC = AC;
-    NPCInitiative = initiative;
+public NPC(String name, String source, String creatureType, int challengeRating, int maxHP, int AC){
+    super(name, maxHP, AC);
+    this.source = source;
+    this.challengeRating = challengeRating;
+}
+// }<>----{CONSTRUCTOR}----<>{
+// NPC with one class and a level.
+public NPC(String name, String source, String creatureType, int challengeRating, String playClass, int level, int maxHP, int AC){
+    super(name, playClass, level, maxHP, AC);
+    this.source = source;
+    this.challengeRating = challengeRating;
 
-    //Assign HP to maxHP, until it's changed.
-    HP = maxHP;
+}
 
-    // Attributes order: STR, DEX, CON, WIS, INT, CHA
-    attributes = new int[6];
-    saveProficiencies = new int[6];
+// }<>----{CONSTRUCTOR}----<>{
+// NPC multiclassed once (has two playClasses)
+public NPC(String name, String source, String creatureType, int challengeRating, String playClass, int level, String playClass2, int level2,
+           int maxHP, int AC){
+    super(name, playClass, level, playClass2, level2, maxHP, AC);
+    this.source = source;
+    this.challengeRating = challengeRating;
 
-    // Skills order: (0)Acrobatics, (1)Animal Handling, (2)Arcana, (3)Athletics, (4)Deception, (5)History, (6)Insight,
-    // (7)Intimidation, (8)Investigation, (9)Medicine, (10)Nature, (11)Perception, (12)Performance, (13)Religion,
-    // (14)Sleight of Hand, (15)Stealth, (16)Survival.
-    // If proficient, add to proficiencies. If expertise, add to both.
-    skillProficiencies = new boolean[17];
-    skillExpertises = new boolean[17];
 
-    // Are they counted amongst the living?
-    isAlive = true;
-
-    // Attacks
-    NPCAttacks = new ArrayList<>();
-    // Add NPC to NPC list:
-    NPCList.add(this);
 }
 
 

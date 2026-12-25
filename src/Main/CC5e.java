@@ -3,8 +3,8 @@ package Main;
 
 public class CC5e {
 
-static String version = "Pre-alpha 0.0.1";
-static boolean debug = true;
+static String version = "Pre-alpha 0.0.2";
+static boolean debug = false;
 
     public static void main(String[] args) {
         Run runcalc = new Run();

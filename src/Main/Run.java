@@ -10,7 +10,6 @@ public class Run {
 
     public void runProgram() {
         Welcome();
-        test();
         Roll dieRoll = new  Roll();
         Commands commands = new Commands();
 
@@ -69,15 +68,17 @@ public class Run {
 
      //(String name, String player, String catchphrase, String playClass, int level, int HP, int maxHP, int AC,
         //          int Initiative)
-     PC husLynn = new PC("Hus Lynn", "Riley", "I'm Hus Lynn!","Warlock", 9, 66,
-             66, 16, 4 );
-     husLynn.attributes[0] = 12;
-     husLynn.attributes[1] = 18;
-     husLynn.attributes[2] = 14;
-     husLynn.attributes[3] = 14;
-     husLynn.attributes[4] = 14;
-     husLynn.attributes[5] = 19;
+     PC husLynn = new PC("Hus Lynn", "Riley", "I'm Hus Lynn!", "WARLOCK", 9, 72, 17);
+     husLynn.abilityScores[0] = 12;
+     husLynn.abilityScores[1] = 18;
+     husLynn.abilityScores[2] = 14;
+     husLynn.abilityScores[3] = 14;
+     husLynn.abilityScores[4] = 14;
+     husLynn.abilityScores[5] = 19;
+     Utilities.getInitiative(husLynn);
      System.out.println(husLynn);
+     husLynn.savePC(husLynn);
+     System.out.println(husLynn.getPCList());
 
 
    }

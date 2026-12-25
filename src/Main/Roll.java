@@ -434,7 +434,6 @@ public class Roll {
 
     //TODO Print each individual die roll like this:[20], [10], [6]
     public int rollCommand(String rollCommand) {
-        Utilities roll = new Utilities();
         String rollString = rollCommand;
         boolean rollCommandCompleted = false;
 
@@ -445,7 +444,7 @@ public class Roll {
         if (CC5e.debug) {
             System.out.println("--------------------");
             System.out.println("Test rolling String: " + rollString);
-            System.out.println("Spaces found in testString: " + roll.searchString(sRoll, rollString));
+            System.out.println("Spaces found in testString: " + Utilities.searchString(sRoll, rollString));
             System.out.println("Character 'd' index: " + rollString.indexOf("d"));
         }
 
@@ -473,7 +472,7 @@ public class Roll {
         ArrayList<Integer> spaceList = new ArrayList<Integer>();
 
         // Searching for spaces (specified in char tTest
-        spaceList = roll.searchString(sRoll, rollString);
+        spaceList = Utilities.searchString(sRoll, rollString);
 
         // Debug print statements: prints out the array containing all indexes of spaces.
         if (CC5e.debug) {
