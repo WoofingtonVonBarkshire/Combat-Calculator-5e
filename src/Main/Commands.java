@@ -8,6 +8,8 @@ public class Commands {
 
     static boolean debug = CC5e.debug;
 
+    Scanner commandsListener = new Scanner(System.in);
+
     public Commands() {
 
     }
@@ -39,13 +41,18 @@ public class Commands {
         Example:    /help roll
         """;
 
+    static String creaturesCommandHelp = """
+                        /creatures:
+            Accesses the creatures menu. From here, you can create, view, and modify PCs and NPCs.
+            Usage:     /creatures
+            """;
+
 
     // Listens for commands when called.
     public void commandListener(){
 
         for (int c = 0; c <= 10000; c++) {
             System.out.println("Please enter a command. Type /help for help.");
-            Scanner commandsListener = new Scanner(System.in);
             String command = commandsListener.nextLine();
 
             if (command.matches("/[hH]elp.*")) {
@@ -55,6 +62,8 @@ public class Commands {
                    System.out.println(exitCommandHelp);
                } else if (command.matches("/[Hh]elp [Hh]elp")) {
                    System.out.println(helpCommandHelp);
+               } else if (command.matches("(?i)/help creatures")) {
+                   System.out.println(creaturesCommandHelp);
                } else {
                    helpCommand();
                }
@@ -75,12 +84,22 @@ public class Commands {
                         rollCommand();
                 }
             }
-            // TODO Add a /find command for finding PCs, NPCs, Attacks, and Conditions. PCs: ArrayList PCList
+            if (command.matches("(?i)/creatures")) {
+                System.out.println("Accessing creatures menu...");
+                creatureCommand();
+            }
+
+
+
+            // TODO Add a /find command for finding PCs, NPCs, Attacks, and Conditions.
+            // TODO Add /PC and /NPC to skip /creatures menu. Also /PC add and /NPC add, and quick commands (/PC add (information)
+            // TODO: /Attack(s)
+            // TODO /Calculate command
 
         }
     }
     public void helpCommand(){
-        System.out.println("Commands: /exit, /help, /roll.");
+        System.out.println("Commands: /exit, /help, /roll, /creatures.");
         System.out.println("You can also do '/help [command]' to get more information on a command.");
     }
 
@@ -96,15 +115,75 @@ public class Commands {
         result = rollCommandEnterRoll.rollCommand(commandEnter);
         System.out.println("Roll result: " + result + ".");
 
+    }
 
+    public void creatureCommand() {
+        boolean creatureC = true;
+        while (creatureC){
+            System.out.println("Which kind of creature would you like to access? Options: PC, NPC");
+            String creatureCommand = commandsListener.nextLine();
+            if (creatureCommand.matches("(?i)PC")) {
+                System.out.println("PC selected.");
+                PCCommand();
+            } else if (creatureCommand.matches("(?i)NPC")) {
+                System.out.println("NPC selected.");
+                NPCCommand();
+            } else if (creatureCommand.matches("(?i)/back")) {
+                System.out.println("Backing out....");
+                creatureC = false;
+                commandListener();
+            } else if (creatureCommand.matches("(?i)/exit")) {
+                System.out.println("Exiting...");
+                System.exit(0);
+            } else {
+                System.out.println("Creature kind not recognized. Please type 'PC' or 'NPC', or type " +
+                        "\"/back\" to go back to the main command prompt, or type  \"/exit\"" + "to exit.");
 
+            }
+        }
+    }
 
+    public void PCCommand() {
+        //TODO: Add /delete [PC], /edit [PC], /info [PC]
+        String PCMenu = """
+                
+                   Welcome to the PC Menu. What would you like to do?
+                   - "/list"       Get a list of PCs.
+                   - "/create"     Create a new PC.
+                   - "/back"       Return to /creature menu.
+                   - "/exit"       Exit program.
+                
+                """;
+        System.out.println("        -------------------------        ");
+        System.out.println("             PC Menu loaded.             ");
+        System.out.println("        -------------------------        ");
+        System.out.println("");
+        System.out.println(PCMenu);
+        while (true) {
+            System.out.println("Please input a command, or type \"help\" to see the PC Menu again.");
+            String PCnext = commandsListener.nextLine();
+            if (PCnext.matches("(?i)/list")) {
+                System.out.println("Fetching list of PCs...");
+                System.out.println(PC.getPCList().keySet());
 
+            } else if (PCnext.matches("(?i)/create")) {
+                PC.createPC();
 
+            } else if (PCnext.matches("(?i)/edit")) {
 
+            } else if (PCnext.matches("(?i)/delete")) {
 
+            } else if (PCnext.matches("(?i)/info.*.")) {
 
+            } else if (PCnext.matches("(?i)/back")) {
+                creatureCommand();
+                break;
+            } else if (PCnext.matches("(?i)/help"));
+                System.out.println(PCMenu);
+        }
+    }
 
+    public void NPCCommand(){
 
     }
 
